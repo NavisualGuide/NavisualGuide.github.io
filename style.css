@@ -402,18 +402,6 @@ main {
   box-shadow: 0 4px 40px rgba(0, 0, 0, 0.5);
 }
 
-/* A still in place of the video (the Chinese home page: YouTube is blocked in
-   mainland China). The section already draws the frame, so the figure drops its own
-   margin and the caption gets the inner padding the frame's edge would otherwise eat. */
-.video-section .guide-figure {
-  margin: 0;
-}
-
-.video-section .guide-figure figcaption {
-  margin: 0;
-  padding: 10px 16px 14px;
-}
-
 .demo-video {
   width: 100%;
   display: block;

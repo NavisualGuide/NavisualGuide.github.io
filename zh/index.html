@@ -124,15 +124,16 @@
 
     <!-- ── Demo ──
          The English page embeds the demo from YouTube, which mainland China cannot
-         reach, so this page shows a still of a real guided step instead. Swap in a
-         Bilibili embed or a self-hosted clip here once there is one. -->
+         reach, so this page embeds the Chinese-UI cut from Bilibili instead
+         (BV11VkkzQEaZ, v20-zh). autoplay=0: the player starts on its own otherwise. -->
     <section class="video-section">
-      <figure class="guide-figure">
-        <a class="guide-zoom" href="/images/home/excel-pivot-step.jpg" title="查看原图">
-          <img src="/images/home/excel-pivot-step.jpg" width="1920" height="1080" decoding="async" alt="Navisual 在 Excel 里指导做数据透视表：橙色指针圈出右侧「数据透视表字段」里的 Sales 复选框，左边的透视表已经按地区和季度汇总出销售额，屏幕下方的字幕和右下角的 Navisual 面板显示这一步的说明。" />
-        </a>
-        <figcaption>在 Excel 里做数据透视表：指针落在要勾选的字段上，屏幕下方的字幕说明这一步，面板列出已经走过的步骤。（截图为英文界面，中文界面布局相同。）</figcaption>
-      </figure>
+      <iframe class="demo-video"
+        src="https://player.bilibili.com/player.html?isOutside=true&amp;bvid=BV11VkkzQEaZ&amp;p=1&amp;autoplay=0&amp;danmaku=0&amp;high_quality=1"
+        title="Navisual 演示：在 Excel 里一步一步做数据透视表"
+        loading="lazy"
+        scrolling="no"
+        allow="fullscreen; picture-in-picture"
+        allowfullscreen></iframe>
     </section>
 
     <!-- ── Use cases ── -->
