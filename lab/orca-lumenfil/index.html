@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- A sample tutorial Navisual is tested against: kept out of search and out of sitemap.xml,
+     as checkout-complete.html is. Its small inaccuracies are deliberate; the list is in
+     navisual-internal (docs/tutorial-input-plan.md), not here. -->
+<meta name="robots" content="noindex, nofollow">
+<title>OrcaSlicer 2.4：给 Lumenfil 丝光 PLA 建一个自己的耗材配置</title>
+<style>
+  body { font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif; max-width: 760px; margin: 2rem auto; padding: 0 1rem; line-height: 1.75; color: #222; }
+  h1 { font-size: 1.6rem; line-height: 1.4; }
+  h2 { font-size: 1.2rem; margin-top: 2rem; border-bottom: 1px solid #ddd; padding-bottom: .3rem; }
+  ol li { margin: .5rem 0; }
+  figure { margin: 1rem 0; }
+  figure img { max-width: 100%; border: 1px solid #ccc; border-radius: 4px; }
+  figcaption { font-size: .85rem; color: #666; }
+  code, .ui { background: #f3f3f3; padding: 0 .3em; border-radius: 3px; }
+  .meta { color: #777; font-size: .9rem; }
+  .tip { background: #f6faf8; border-left: 3px solid #26a69a; padding: .5rem .8rem; }
+  footer { margin-top: 3rem; font-size: .8rem; color: #999; }
+</style>
+</head>
+<body>
+<h1>OrcaSlicer 2.4：给 Lumenfil 丝光 PLA 建一个自己的耗材配置</h1>
+<p class="meta">适用：OrcaSlicer 2.4.x，Creality Ender-3 V3 SE（0.4 喷嘴）</p>
+
+<p>Lumenfil 的 Silk Aurora 丝光 PLA 不在 OrcaSlicer 自带的厂商列表里，直接用 Generic PLA 打，丝光面发闷，还容易拉丝。下面是我在 Ender-3 V3 SE 上调出来的一套参数，整理成一个独立的耗材配置，以后换料直接选就行。整个过程不用连打印机。</p>
+
+<h2>一、新建耗材</h2>
+<ol>
+  <li>打开 OrcaSlicer，点左上角的 <span class="ui">Prepare</span> 标签。</li>
+  <li>在窗口右侧找到 <span class="ui">Filament</span> 一栏，点这一栏右边两个小图标里靠右的那个（设置图标）。
+    <figure><img src="1-filament-panel.jpg" alt="Filament 一栏和右边的两个图标"><figcaption>图 1：Filament 一栏，右边两个图标</figcaption></figure>
+  </li>
+  <li>弹出的窗口上方有两个标签，点 <span class="ui">Custom Filaments</span>。
+    <figure><img src="2-filament-dialog.jpg" alt="System Filaments 和 Custom Filaments 两个标签"><figcaption>图 2：打开后默认在 System Filaments</figcaption></figure>
+  </li>
+  <li>点左上角的 <span class="ui">Create New</span>。
+    <figure><img src="3-custom-filaments.jpg" alt="Custom Filaments 标签里的 Create New 按钮"><figcaption>图 3：Custom Filaments 里的 Create New</figcaption></figure>
+  </li>
+  <li>在 <span class="ui">Create Filament</span> 窗口里，先勾选 Vendor 下面的 <span class="ui">Can't find vendor I want</span>，然后在变成输入框的 Vendor 里填 <code>Lumenfil</code>。</li>
+  <li><span class="ui">Type</span> 选 <code>PLA</code>（列表比较长，往下翻）。</li>
+  <li><span class="ui">Serial</span> 填 <code>Silk Aurora</code>。</li>
+  <li><span class="ui">Filament Preset</span> 保持 <span class="ui">Create Based on Current Filament</span>，在下面的下拉框里选 <code>Generic PLA</code>。</li>
+  <li>选完以后下面会列出打印机，只勾 <code>Creality Ender-3 V3 SE 0.4 nozzle</code>，别的喷嘴不勾。
+    <figure><img src="4-create-filament.jpg" alt="填好的 Create Filament 窗口"><figcaption>图 4：填好后的样子</figcaption></figure>
+  </li>
+  <li>点 <span class="ui">Create</span>。弹出 <span class="ui">Filament Created</span> 提示时点 <span class="ui">Cancel</span>。<span class="ui">Sync user presets</span> 是同步到云端账号的，这里用不到。
+    <figure><img src="5-filament-created.jpg" alt="Filament Created 提示"><figcaption>图 5：创建成功的提示</figcaption></figure>
+  </li>
+</ol>
+
+<h2>二、填参数</h2>
+<ol start="11">
+  <li>回到 Prepare，在 Filament 下拉框里选刚建好的 <code>Lumenfil PLA Silk Aurora</code>（在 User presets 下面），再点下拉框右边的铅笔图标，打开 <span class="ui">Filament Settings</span> 窗口。</li>
+  <li>在 <span class="ui">Filament</span> 标签的 <span class="ui">Print temperature</span> 一栏：Nozzle 的 <span class="ui">First layer</span> 填 <code>218</code>，<span class="ui">Other layers</span> 填 <code>213</code>。丝光料温度高了会发白，213 是我试下来最亮的。</li>
+  <li><span class="ui">Bed temperature</span> 一栏（Smooth PEI Plate / High Temp Plate）：<span class="ui">First layer</span> 和 <span class="ui">Other layers</span> 都填 <code>57</code>。</li>
+  <li><span class="ui">Flow ratio and Pressure Advance</span> 一栏：<span class="ui">Flow ratio</span> 填 <code>0.96</code>。</li>
+  <li>往下拉到 <span class="ui">Volumetric speed limitation</span>，<span class="ui">Max volumetric speed</span> 填 <code>11</code>。丝光料走快了表面会失光。
+    <figure><img src="6-material-settings.jpg" alt="Filament 标签里的流量比和最大体积速度"><figcaption>图 6：Flow ratio 和 Max volumetric speed 的位置（截图里还是默认值）</figcaption></figure>
+  </li>
+  <li>切到 <span class="ui">Notes</span> 标签，写一句备注：<code>批次 2612，开封后放干燥盒</code>。</li>
+  <li>点窗口顶部的保存图标（软盘）。弹出 <span class="ui">Save preset</span> 时名字不用改，直接点 <span class="ui">OK</span>。
+    <figure><img src="7-save-preset.jpg" alt="Save preset 窗口"><figcaption>图 7：保存时名字保持默认</figcaption></figure>
+  </li>
+  <li>关掉设置窗口。以后换上这卷料，在 Filament 下拉里选 <code>Lumenfil PLA Silk Aurora</code> 就行。</li>
+</ol>
+
+<p class="tip">参数只针对我这台 Ender-3 V3 SE 和这一批料。换了打印机或批次，先打一个温度塔再说。</p>
+
+<footer>Navisual 测试用示例教程。</footer>
+</body>
+</html>
