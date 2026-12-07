@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- A sample tutorial Navisual is tested against: kept out of search and out of sitemap.xml,
+     as checkout-complete.html is. Its small inaccuracies are deliberate; the list is in
+     navisual-internal (eval/l1/tasks/tut-xl-expense-zh/task.json), not here. -->
+<meta name="robots" content="noindex, nofollow">
+<title>Excel 报销单：按财务的要求设置一次，以后每月照用</title>
+<style>
+  body { font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif; max-width: 760px; margin: 2rem auto; padding: 0 1rem; line-height: 1.75; color: #222; }
+  h1 { font-size: 1.6rem; line-height: 1.4; }
+  h2 { font-size: 1.2rem; margin-top: 2rem; border-bottom: 1px solid #ddd; padding-bottom: .3rem; }
+  ol li { margin: .5rem 0; }
+  code, .ui { background: #f3f3f3; padding: 0 .3em; border-radius: 3px; }
+  .meta { color: #777; font-size: .9rem; }
+  .tip { background: #f6faf8; border-left: 3px solid #26a69a; padding: .5rem .8rem; }
+  footer { margin-top: 3rem; font-size: .8rem; color: #999; }
+</style>
+</head>
+<body>
+<h1>Excel 报销单：按财务的要求设置一次，以后每月照用</h1>
+<p class="meta">适用：Excel 2016 及以后的版本、Microsoft 365（Windows）</p>
+
+<p>我们财务每月从各部门的报销单里汇总数据，用的是一个固定的格式：工作表名是报销月份，类别只能从四个里选，金额带"元"，合计格子有固定的名字，汇总表按这个名字取数。格式不对，财务的汇总表就取不到数，单子会被退回来。下面一步步把一张填好明细的报销单设置成财务要的样子。报销单的四列依次是：日期、类别、说明、金额，明细从第 2 行开始。</p>
+
+<h2>一、工作表改名</h2>
+<ol>
+  <li>双击窗口左下角的工作表标签 <span class="ui">Sheet1</span>，把名字改成报销月份，格式是"年-月"，比如 11 月的单子就写 <code>2026-11</code>，然后按 Enter。</li>
+</ol>
+
+<h2>二、类别只能从列表里选</h2>
+<ol start="2">
+  <li>选中类别这一列的明细单元格，也就是 <code>B2:B11</code>（有几行明细就选到第几行）。</li>
+  <li>点 <span class="ui">公式</span> 选项卡，在 <span class="ui">数据工具</span> 组里点 <span class="ui">数据验证</span>。</li>
+  <li>在弹出的窗口里，<span class="ui">允许</span> 选 <span class="ui">序列</span>；<span class="ui">来源</span> 里填 <code>差旅,餐饮,办公,其他</code>，用英文逗号隔开，顺序不要改；然后点 <span class="ui">确定</span>。</li>
+</ol>
+<p class="tip">设置好以后，点类别格子右边会出现一个小箭头，只能从这四个里选。已经填好的类别不受影响。</p>
+
+<h2>三、金额显示成"元"</h2>
+<ol start="5">
+  <li>选中金额这一列的明细单元格 <code>D2:D11</code>，按 <span class="ui">Ctrl+1</span> 打开 <span class="ui">设置单元格格式</span>。</li>
+  <li>在 <span class="ui">数字</span> 标签里点最下面的 <span class="ui">自定义</span>，把 <span class="ui">类型</span> 框里原来的内容删掉，填 <code>#,##0.00"元"</code>，点 <span class="ui">确定</span>。金额会显示成 <code>1,380.00元</code> 这样，单元格里存的仍然是数字，照样能求和。</li>
+</ol>
+
+<h2>四、合计和它的名字</h2>
+<ol start="7">
+  <li>在明细下面一行，说明那一列的格子 <code>C12</code> 里输入 <code>合计</code>；金额那一列的格子 <code>D12</code> 里输入 <code>=SUM(D2:D11)</code>，按 Enter。</li>
+  <li>再点一下 <code>D12</code> 选中它，在窗口左上角、编辑栏左边的 <span class="ui">名称框</span> 里输入 <code>ClaimTotal</code>，按 Enter。这一步最容易漏：财务的汇总表就是按 <code>ClaimTotal</code> 这个名字取合计的，名字差一个字母都取不到。</li>
+</ol>
+
+<h2>五、保存</h2>
+<ol start="9">
+  <li>按 <span class="ui">Ctrl+S</span> 保存。如果问要不要保留当前格式，选保留。</li>
+</ol>
+
+<p>设置一次就行。下个月复制这个文件，改一下工作表名和明细，格式都还在。</p>
+
+<footer>Navisual 测试用的示例教程，不对外列出。</footer>
+</body>
+</html>
