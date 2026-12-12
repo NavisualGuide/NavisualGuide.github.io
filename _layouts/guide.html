@@ -1,5 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
+{%- comment -%}
+  `lang` (front matter) is for a guide written in another language, so far
+  only zh-Hans. It sets the page language, and switches the back link, the CTA
+  and the footer to that language. `translation` names the same guide in the
+  other language ({ lang, url }); both pages then carry hreflang alternates
+  and a link to each other. The draft banner stays English: only we see it.
+{%- endcomment -%}
+{%- assign zh = false -%}{%- if page.lang and page.lang contains "zh" -%}{%- assign zh = true -%}{%- endif -%}
+<html lang="{{ page.lang | default: 'en' }}">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -27,6 +35,10 @@
   <!-- Canonical is generated, never hand-typed: a wrong/copy-pasted canonical is
        worse than none (it can deindex the page by pointing at another URL). -->
   <link rel="canonical" href="{{ page.url | absolute_url }}" />
+  {%- if page.translation %}
+  <link rel="alternate" hreflang="{{ page.lang | default: 'en' }}" href="{{ page.url | absolute_url }}" />
+  <link rel="alternate" hreflang="{{ page.translation.lang }}" href="{{ page.translation.url | absolute_url }}" />
+  {%- endif %}
 
   <meta property="og:title" content="{{ page.title }}" />
   <meta property="og:description" content="{{ page.description }}" />
@@ -173,7 +185,11 @@
   {%- endcomment -%}
   <main>
     <div class="prose">
+    {%- if zh %}
+    <a class="legal-back" href="/guides/">← 所有文章（多为英文）</a>
+    {%- else %}
     <a class="legal-back" href="/guides/">← All posts</a>
+    {%- endif %}
 
     {%- comment -%}
       Loud on purpose. A silent draft is the failure mode worth designing
@@ -196,6 +212,7 @@
       {%- if page.app %}<strong>{{ page.app }}</strong>{% endif %}
       {%- if page.app and page.os %} · {% endif %}
       {%- if page.os %}{{ page.os }}{% endif %}
+      {%- if page.translation %} · <a href="{{ page.translation.url }}" hreflang="{{ page.translation.lang }}" lang="{{ page.translation.lang }}">{% if zh %}English{% else %}中文版{% endif %}</a>{% endif %}
     </p>
     {%- endif %}
 
@@ -212,7 +229,11 @@
          two cannot disagree about what kind of page this is. -->
     <hr />
     <p class="guide-cta">
-      {%- if page.steps %}
+      {%- if zh %}
+      照着教程做，最难的是在<em>你自己的</em>屏幕上找到那个按钮。<a href="/zh/">Navisual</a>
+      看着你屏幕上的内容带你做：指针指在要点的地方，用大白话说这一步，你准备好了再给下一步。
+      它从不替你点。它也能照着一篇现成的教程带你做，比如这一篇：把网址给它就行。
+      {%- elsif page.steps %}
       Steps like these are easier when something points at the actual control on
       <em>your</em> screen. <a href="/">Navisual</a> reads what is in front of you and
       guides you through: a pointer on the thing you need, the step in plain words, and
@@ -243,11 +264,11 @@
     var btn = document.createElement("button");
     btn.type = "button";
     btn.className = "code-copy";
-    var label = file ? "Copy " + file : "Copy";
+    var label = file ? "{% if zh %}复制 {% else %}Copy {% endif %}" + file : "{% if zh %}复制{% else %}Copy{% endif %}";
     btn.textContent = label;
     btn.addEventListener("click", function () {
       navigator.clipboard.writeText(pre.textContent).then(function () {
-        btn.textContent = "Copied";
+        btn.textContent = "{% if zh %}已复制{% else %}Copied{% endif %}";
         btn.classList.add("done");
         setTimeout(function () { btn.textContent = label; btn.classList.remove("done"); }, 2000);
       });
@@ -256,6 +277,23 @@
   });
   </script>
 
+  {%- if zh %}
+  <footer>
+    <a href="/zh/">navisualguide.com</a>
+    <span class="sep">·</span>
+    <a href="/guides/">博客（多为英文）</a>
+    <span class="sep">·</span>
+    <a href="/zh/docs.html">使用手册</a>
+    <span class="sep">·</span>
+    <a href="/zh/privacy.html">隐私</a>
+    <span class="sep">·</span>
+    <a href="/zh/terms.html">条款</a>
+    <span class="sep">·</span>
+    <a href="https://github.com/NavisualGuide/navisual" target="_blank" rel="noopener">GitHub</a>
+    <span class="sep">·</span>
+    <span>FSL-1.1-ALv2</span>
+  </footer>
+  {%- else %}
   <footer>
     <a href="/">navisualguide.com</a>
     <span class="sep">·</span>
@@ -273,5 +311,6 @@
     <span class="sep">·</span>
     <span>FSL-1.1-ALv2</span>
   </footer>
+  {%- endif %}
 </body>
 </html>

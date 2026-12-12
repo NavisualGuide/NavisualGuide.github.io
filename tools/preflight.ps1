@@ -99,7 +99,9 @@ foreach ($file in $files) {
   # keeps a three-item aside from being counted as three steps.
   $procHeads = @()
   for ($i = 0; $i -lt $body.Count; $i++) {
-    if ($body[$i] -match '^##\s+(Steps|Part\b.*)\s*$') { $procHeads += $i }
+    # A Chinese guide's parts are '## \u7B2C...\u90E8\u5206' (di ... bu fen); written as
+    # escapes because .ps1 files stay pure ASCII.
+    if ($body[$i] -match '^##\s+(Steps|Part\b.*|\u7B2C.*\u90E8\u5206.*)\s*$') { $procHeads += $i }
   }
   $bodySteps = @()
   $sectionRuns = @()   # one entry per procedural section that holds numbered items

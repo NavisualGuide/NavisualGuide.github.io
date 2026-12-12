@@ -71,7 +71,12 @@ title: Blog
       a link from the listing is a different exposure route from a search engine,
       and hiding it in only one of the two would leave the other open.
     {%- endcomment -%}
-    {% assign published = site.guides | where_exp: "g", "g.draft != true" %}
+    {%- comment -%}
+      A guide in another language (front matter `lang`) is not listed here: its
+      English page links to it, and listing both would show one guide twice.
+      It is still in sitemap.xml.
+    {%- endcomment -%}
+    {% assign published = site.guides | where_exp: "g", "g.draft != true" | where_exp: "g", "g.lang == nil" %}
     {% assign sorted = published | sort: 'date' | reverse %}
     {% if sorted.size > 0 %}
     {%- comment -%}
