@@ -230,9 +230,8 @@
     <hr />
     <p class="guide-cta">
       {%- if zh %}
-      照着教程做，最难的是在<em>你自己的</em>屏幕上找到那个按钮。<a href="/zh/">Navisual</a>
-      看着你屏幕上的内容带你做：指针指在要点的地方，用大白话说这一步，你准备好了再给下一步。
-      它从不替你点。它也能照着一篇现成的教程带你做，比如这一篇：把网址给它就行。
+      {%- comment -%} One line: a line break inside Chinese text renders as a space. {%- endcomment %}
+      照着教程做，最难的是在<em>你自己的</em>屏幕上找到那个按钮。<a href="/zh/">Navisual</a> 看着你屏幕上的内容带你做：指针指在要点的地方，用大白话说这一步，你准备好了再给下一步。它从不替你点。它也能照着一篇现成的教程带你做，比如这一篇：把网址给它就行。
       {%- elsif page.steps %}
       Steps like these are easier when something points at the actual control on
       <em>your</em> screen. <a href="/">Navisual</a> reads what is in front of you and
