@@ -8,8 +8,8 @@ translation:
 app: "Windows 11 Settings"
 os: "Windows 11"
 total_time: PT5M
-hero_image: /images/guides/windows-11-easier-on-the-eyes/01-night-light-schedule-with-navisual.jpg
-hero_alt: "Windows 11 Settings on the Night light page, with Navisual's pointer around the Schedule night light switch and Navisual's panel on the right"
+hero_image: /images/guides/windows-11-easier-on-the-eyes/en/03-dark-mode-with-navisual.jpg
+hero_alt: "Windows 11 Settings on Personalization > Colors with the Choose your mode list open, Navisual's pointer around Dark, and Navisual's panel on the right"
 draft: true
 
 steps:
@@ -32,7 +32,7 @@ steps:
   - name: "Go to Personalization > Colors"
     text: "In Windows 11 Settings, click Personalization in the left-hand list, then Colors."
   - name: "Set Choose your mode to Dark"
-    text: "On the Colors page, set the Choose your mode drop-down to Dark. Windows, menus and Settings switch to dark."
+    text: "On the Colors page, open the Choose your mode drop-down and choose Dark. Windows, menus and Settings switch to dark."
 ---
 
 The screen glares at night, the text is small enough to squint at, and every white window is a
@@ -44,9 +44,9 @@ Text size*: drag the slider, then click **Apply**. Dark mode is *Personalization
 Choose your mode > Dark*. Nothing to install, and all three can be undone at any time.
 
 {% include figure.html
-   src="/images/guides/windows-11-easier-on-the-eyes/01-night-light-schedule-with-navisual.jpg"
-   alt="Windows 11 Settings on the Night light page, with Navisual's pointer around the Schedule night light switch, a caption below it, and Navisual's panel on the right"
-   caption="What it looks like with Navisual guiding: a pointer on the switch, the step underneath. The panel was set to Chinese for this run."
+   src="/images/guides/windows-11-easier-on-the-eyes/en/03-dark-mode-with-navisual.jpg"
+   alt="Windows 11 Settings on Personalization > Colors with the Choose your mode list open, Navisual's pointer around Dark, a caption below it, and Navisual's panel on the right listing the steps so far"
+   caption="What it looks like with Navisual guiding (step 10): a pointer on Dark, the step underneath, and the conversation so far in the panel."
    width="1800" height="1032" %}
 
 ## Before you start
@@ -68,6 +68,12 @@ the eyes in the evening.
    your location. Choose *Set hours* to pick your own times; move *Strength* to the right for
    warmer colours.
 
+   {% include figure.html
+      src="/images/guides/windows-11-easier-on-the-eyes/en/01-night-light-schedule-sunset-to-sunrise.jpg"
+      alt="Windows 11 Settings on System > Display > Night light, with Schedule night light switched On and Sunset to sunrise selected"
+      caption="Schedule night light on, from sunset to sunrise."
+      width="1201" height="933" %}
+
 ## Part two: bigger text
 
 {: start="5"}
@@ -79,27 +85,17 @@ the eyes in the evening.
    text in Windows and most apps is bigger.
 
    {% include figure.html
-      src="/images/guides/windows-11-easier-on-the-eyes/02-text-size-apply.jpg"
-      alt="Windows 11 Settings on Accessibility > Text size, with the Text size slider moved right and Navisual's pointer around the Apply button"
-      caption="After the slider, click Apply."
+      src="/images/guides/windows-11-easier-on-the-eyes/en/02-text-size-apply.jpg"
+      alt="Windows 11 Settings on Accessibility > Text size, with the Text size slider at 110% and Navisual's pointer around the Apply button"
+      caption="Slider at 110%, then Apply."
       width="1201" height="933" %}
 
 ## Part three: dark mode
 
 {: start="9"}
 9. **Click Personalization on the left, then Colors.**
-10. **Set Choose your mode to Dark.** Windows, menus and Settings all switch to dark.
-
-> **There is no screenshot for this part, for a simple reason: the PC was already in dark mode.**
-> Asked to switch to dark mode, Navisual looked at the screen and answered (in Chinese) that the
-> system was already dark and nothing needed changing, rather than walking through the clicks
-> anyway. It guides from what is on your screen, not from a fixed script.
-
-{% include figure.html
-   src="/images/guides/windows-11-easier-on-the-eyes/03-already-dark-mode.jpg"
-   alt="Windows 11 Settings already in dark mode, with Navisual's caption saying, in Chinese, that the system is already in dark mode and nothing needs changing"
-   caption="Already dark, so Navisual says there is nothing to change."
-   width="1800" height="1032" %}
+10. **Open the Choose your mode drop-down and choose Dark.** Windows, menus and Settings all
+    switch to dark. The picture at the top of this page is this step.
 
 ## Changing it back
 
@@ -122,15 +118,17 @@ is free.
 
 ## How this guide was made
 
-It comes from one real Navisual session (Navisual 0.8.0, panel in Chinese, English Windows 11).
-The three screenshots are frames from that session's export, cropped, with the account name in
-the corner of Settings blurred.
+It comes from one real Navisual session (Navisual 0.8.0, English Windows 11), asked in three
+plain requests: turn on scheduled night light, make the text bigger, turn on dark mode. The three
+screenshots are frames from that session's export, cropped, with the account name in the corner
+of Settings blurred.
 
-- The session had 17 steps. On 12 of them Navisual pointed at the control on screen: 10 found
-  through Windows' accessibility interface (the one screen readers use) and 2 by reading the text
-  on screen. The other 5 had nothing to point at: one was pressing Win + I, and four said a part
-  was done.
-- Dark mode (steps 9 and 10) was not walked through in the session, because the PC was already
-  dark. Those two steps are written from Windows 11's Settings and have no screenshot.
-- The session went on to try *Contrast themes* (high contrast). That changes far more than most
-  people want, so it is not in this guide.
+- The session had 17 steps. On 13 of them Navisual pointed at the control on screen, every one
+  found through Windows' accessibility interface (the one screen readers use). The other 4 had
+  nothing to point at: one was pressing Win + I, and three said a part was done.
+- Two pointers were not quite right. For step 3 it pointed at the Night light row's switch
+  rather than its arrow, and for step 4 at the word *Off* beside the switch rather than the
+  switch itself. The steps above say which to click.
+- At step 8 the session moved on to *Apply* before the slider had actually moved. On the next
+  screen Navisual saw that the text size had not changed, said so, and asked for the slider
+  again before *Apply*.
