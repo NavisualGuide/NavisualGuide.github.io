@@ -122,13 +122,3 @@ It comes from one real Navisual session (Navisual 0.8.0, English Windows 11), as
 plain requests: turn on scheduled night light, make the text bigger, turn on dark mode. The three
 screenshots are frames from that session's export, cropped, with the account name in the corner
 of Settings blurred.
-
-- The session had 17 steps. On 13 of them Navisual pointed at the control on screen, every one
-  found through Windows' accessibility interface (the one screen readers use). The other 4 had
-  nothing to point at: one was pressing Win + I, and three said a part was done.
-- Two pointers were not quite right. For step 3 it pointed at the Night light row's switch
-  rather than its arrow, and for step 4 at the word *Off* beside the switch rather than the
-  switch itself. The steps above say which to click.
-- At step 8 the session moved on to *Apply* before the slider had actually moved. On the next
-  screen Navisual saw that the text size had not changed, said so, and asked for the slider
-  again before *Apply*.
