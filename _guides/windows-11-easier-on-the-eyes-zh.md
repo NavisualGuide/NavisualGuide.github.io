@@ -12,7 +12,7 @@ os: "Windows 11"
 total_time: PT5M
 hero_image: /images/guides/windows-11-easier-on-the-eyes/01-night-light-schedule-with-navisual.jpg
 hero_alt: "Windows 11 设置的夜间模式页，Navisual 的指针框住“计划夜间模式”的开关，右边是 Navisual 的对话面板"
-draft: true
+draft: false
 
 steps:
   - name: "打开 Windows 11 设置"

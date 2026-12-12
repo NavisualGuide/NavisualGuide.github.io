@@ -10,7 +10,7 @@ os: "Windows 11"
 total_time: PT5M
 hero_image: /images/guides/windows-11-easier-on-the-eyes/en/03-dark-mode-with-navisual.jpg
 hero_alt: "Windows 11 Settings on Personalization > Colors with the Choose your mode list open, Navisual's pointer around Dark, and Navisual's panel on the right"
-draft: true
+draft: false
 
 steps:
   - name: "Open Windows 11 Settings"
