@@ -36,7 +36,7 @@
     <article class="legal">
       <a class="legal-back" href="/">← Back to navisualguide.com</a>
       <h1>Privacy Policy</h1>
-      <p class="legal-updated">Last updated: 11 December 2026</p>
+      <p class="legal-updated">Last updated: 13 December 2026</p>
 
       <!-- ==================================================================
            BEFORE YOU CHANGE ANYTHING SUBSTANTIVE HERE, READ THIS.
@@ -289,6 +289,36 @@
         provider’s own terms for the specifics that apply to your region.
       </p>
 
+      <h3>The web trial (navisualguide.com/try)</h3>
+      <p>The web trial runs in your browser, with nothing installed, and works differently from
+        the app:</p>
+      <ul>
+        <li><strong>What it captures.</strong> Only what you choose in your browser’s own share
+          dialog (we ask for the entire screen), and only at the moment you ask for a step. Our
+          small floating window is greyed out of the picture before it is sent. Your browser shows
+          that the screen is being shared, and you can stop sharing at any time.</li>
+        <li><strong>Where it goes.</strong> Through our relay to a <strong>paid</strong> AI provider
+          endpoint, never a free tier’s models, so under those providers’ current paid-API policies
+          it is not used for training; from mainland China, to the providers named above. It is not
+          kept on our servers.</li>
+        <li><strong>What we keep.</strong> An anonymous user id, which your browser keeps in its
+          local storage; how many of the trial’s steps that id has used, and when it passed the robot
+          check; a count of trial steps per network per day, kept under a one-way hash of the IP
+          address that is salted and changes every day, and deleted after two days; relay records as
+          in §4, with no device hash; and one step-outcome row for each task you type, holding the
+          task (trimmed to 500 characters), the model that answered, the on-screen target of the
+          first step and a session id. <strong>The trial has no setting to stop the typed task being
+          logged</strong>, so don’t type anything into it you would not want us to hold. No
+          screenshot is ever logged.</li>
+        <li><strong>The robot check.</strong> Before the first step, Cloudflare Turnstile checks that
+          you are a person. To do that Cloudflare receives your IP address and signals from your
+          browser, under <a href="https://www.cloudflare.com/privacypolicy/" target="_blank"
+          rel="noopener">Cloudflare’s privacy policy</a>.</li>
+        <li><strong>Reading steps aloud.</strong> Your browser’s own speech reads each step. Some
+          browsers’ online voices, such as Microsoft Edge’s natural voices, send the text to the
+          browser maker’s speech service to do it.</li>
+      </ul>
+
       <h2>3. Optional app add-ons (Blender)</h2>
       <p>
         For a few applications whose interface Navisual cannot read reliably from the screen
@@ -344,7 +374,10 @@
           Windows machine identifier with managed-tier requests, and we store that hash alongside a
           request count <strong>only</strong> to enforce the free limit. The hash cannot be reversed
           to identify your machine or you; paid requests bill by coins and ignore it, and
-          bring-your-own-key or local providers never receive it.
+          bring-your-own-key or local providers never receive it. If the app cannot read that
+          identifier, or a request carries no hash, the free requests are counted under a one-way
+          hash of the IP address the request came from instead, so every such request from one
+          address shares one allowance.
           <br><br>
           Alongside it we record <strong>the IP address that device was first seen from</strong>.
           It is written once, when a device is new to us, and never updated afterwards: it
@@ -407,10 +440,11 @@
         <tr><th>Processor</th><th>Purpose</th><th>What they receive</th></tr>
         <tr><td>Supabase</td><td>Account, quota database, the managed AI relay, and app downloads and updates</td><td>Everything §4 lists as on our servers (account record, device count, relay records, step-outcome rows); the request payload passes through the relay in transit; standard request metadata (such as your IP address) when you download the app, and each time it checks for an update</td></tr>
         <tr><td>Free-tier AI provider(s), may change over time</td><td>Upstream for the <strong>free</strong> managed tier</td><td>The request payload (screenshots + text). <strong>May be retained and used to train the model provider’s AI</strong>, see §2</td></tr>
-        <tr><td>Paid AI provider endpoints, may change over time</td><td>Upstream for the <strong>paid</strong> managed tiers</td><td>The request payload; for a video on the managed tier outside mainland China, the video file, sent straight from your computer to Google and deleted once watched (see §1). Not used for training under their <em>current</em> paid-API policies (subject to change by those providers)</td></tr>
+        <tr><td>Paid AI provider endpoints, may change over time</td><td>Upstream for the <strong>paid</strong> managed tiers and the web trial</td><td>The request payload; for a video on the managed tier outside mainland China, the video file, sent straight from your computer to Google and deleted once watched (see §1). Not used for training under their <em>current</em> paid-API policies (subject to change by those providers)</td></tr>
         <tr><td>Alibaba Cloud (Qwen) and DeepSeek, may change over time</td><td>Upstream for managed-tier requests (free and paid) from <strong>mainland China</strong>, see §2</td><td>The request payload (screenshots + text, and a video’s sound to be written down), processed in mainland China on paid API endpoints, under those providers’ current API terms</td></tr>
         <tr><td>Stripe</td><td>Payments</td><td>Your email and payment details: <strong>never your screenshots</strong>. Card data goes directly to Stripe (PCI); we never see card numbers.</td></tr>
         <tr><td>Microsoft</td><td>Voice transcription (only if you enable push-to-talk)</td><td>Your spoken audio</td></tr>
+        <tr><td>Cloudflare</td><td>The robot check on the web trial (Turnstile)</td><td>Your IP address and signals from your browser, when you start the web trial</td></tr>
         <tr><td>GitHub</td><td>App downloads and updates (a second source, used when Supabase cannot be reached), and release notes</td><td>Standard request metadata (such as your IP address) when you download, and each time the app checks for an update</td></tr>
       </table>
 
