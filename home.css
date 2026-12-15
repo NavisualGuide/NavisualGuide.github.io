@@ -41,30 +41,46 @@ html { scroll-behavior: smooth; scroll-padding-top: 80px; }
 /* The glow and the faint grid behind the top of the page. A div rather than a body
    pseudo-element: body's background is painted on the canvas, and a negative z-index
    child would be drawn under it. left/right 0, so it can never widen the page. */
+/* The rings are the app's own pointer: on screen, Navisual rings the control to click in
+   orange (the guide screenshots show it). Here they ring the try-it box. A square grid was
+   tried first and dropped (founder: it looked like everyone else's AI page). --ring-x/y
+   sit on the try box's centre on wide screens: the wrap is 1200px, the box 480px wide. */
 .bg-glow {
+  --ring-x: calc(50% + 332px);
+  --ring-y: 480px;
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
-  height: 1100px;
+  height: 1200px;
+  overflow: hidden;
   pointer-events: none;
   z-index: 0;
   background:
-    radial-gradient(680px 440px at 78% 300px, rgba(255, 107, 53, 0.20), transparent 70%),
-    radial-gradient(560px 380px at 6% 20px, rgba(255, 150, 90, 0.08), transparent 70%);
+    radial-gradient(640px 460px at var(--ring-x) var(--ring-y), rgba(255, 107, 53, 0.20), transparent 70%),
+    radial-gradient(560px 380px at 6% 20px, rgba(255, 150, 90, 0.07), transparent 70%);
 }
 
 .bg-glow::after {
   content: "";
   position: absolute;
   inset: 0;
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
-  background-size: 64px 64px;
-  background-position: center -1px;
-  -webkit-mask-image: radial-gradient(ellipse 70% 62% at 50% 0%, #000 15%, transparent 72%);
-  mask-image: radial-gradient(ellipse 70% 62% at 50% 0%, #000 15%, transparent 72%);
+  background: repeating-radial-gradient(
+    circle at var(--ring-x) var(--ring-y),
+    transparent 0,
+    transparent 85px,
+    rgba(255, 140, 92, 0.16) 86px,
+    rgba(255, 140, 92, 0.16) 87px,
+    transparent 88px,
+    transparent 96px
+  );
+  -webkit-mask-image: radial-gradient(circle 760px at var(--ring-x) var(--ring-y), #000 0%, rgba(0, 0, 0, 0.5) 45%, transparent 80%);
+  mask-image: radial-gradient(circle 760px at var(--ring-x) var(--ring-y), #000 0%, rgba(0, 0, 0, 0.5) 45%, transparent 80%);
+}
+
+/* Stacked layout: the try box is below the words, so the rings move to the top right. */
+@media (max-width: 1099px) {
+  .bg-glow { --ring-x: 92%; --ring-y: 140px; }
 }
 
 /* ── Top bar ── */
