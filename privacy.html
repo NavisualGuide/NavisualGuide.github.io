@@ -36,7 +36,7 @@
     <article class="legal">
       <a class="legal-back" href="/">← Back to navisualguide.com</a>
       <h1>Privacy Policy</h1>
-      <p class="legal-updated">Last updated: 13 December 2026</p>
+      <p class="legal-updated">Last updated: 14 December 2026</p>
 
       <!-- ==================================================================
            BEFORE YOU CHANGE ANYTHING SUBSTANTIVE HERE, READ THIS.
@@ -305,7 +305,8 @@
           local storage; how many of the trial’s steps that id has used, and when it passed the robot
           check; a count of trial steps per network per day, kept under a one-way hash of the IP
           address that is salted and changes every day, and deleted after two days; relay records as
-          in §4, with no device hash; and one step-outcome row for each task you type, holding the
+          in §4, with no device hash, each saying which kind of step it was (a new task, Next, Wrong or
+          an answer to a question), and one more each time you click a download link on the trial page; and one step-outcome row for each task you type, holding the
           task (trimmed to 500 characters), the model that answered, the on-screen target of the
           first step and a session id. <strong>The trial has no setting to stop the typed task being
           logged</strong>, so don’t type anything into it you would not want us to hold. No
