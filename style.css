@@ -1579,3 +1579,149 @@ ol .guide-figure {
   text-align: center;
   margin-top: 8px;
 }
+
+/* ── Tutorials (follow a tutorial you already have) ── */
+.tutorials {
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto 80px;
+  padding: 0 8px;
+}
+.tutorials h2 {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 20px;
+  letter-spacing: -0.01em;
+  text-align: center;
+}
+.new-tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 8px;
+  border-radius: var(--r-pill);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  vertical-align: 3px;
+}
+.tut-note {
+  margin: 14px auto 0;
+  max-width: 680px;
+  font-size: 13px;
+  color: var(--text-muted);
+  text-align: center;
+  line-height: 1.6;
+}
+.tut-note a {
+  color: var(--text-muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ── Wide screens ──
+   The page was one 640-800px column, which on a desktop monitor reads as the phone layout
+   (founder, 2026-12-15). From 1100px the hero splits: the words on the left, the try-it box
+   as a card on the right; the sections below widen, and the four-card grids sit in one row.
+   No markup changes: the hero is placed by grid, so narrow screens keep today's order. */
+@media (min-width: 1100px) {
+  .hero {
+    width: 100%;
+    max-width: 1180px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 500px);
+    column-gap: 72px;
+    justify-items: start;
+    align-items: start;
+    text-align: left;
+    padding: 110px 0 96px;
+  }
+  .hero > * {
+    grid-column: 1;
+  }
+  .hero > .try-box {
+    grid-column: 2;
+    grid-row: 1 / span 9;
+    align-self: center;
+    max-width: none;
+    margin: 0;
+    padding: 28px 26px 22px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+    box-shadow: 0 4px 40px rgba(0, 0, 0, 0.45);
+  }
+  .hero .badge {
+    margin-bottom: 24px;
+  }
+  .hero .desc {
+    max-width: 600px;
+    font-size: 17px;
+    margin-bottom: 32px;
+  }
+  .try-label {
+    font-size: 16px;
+    color: var(--text);
+    text-align: left;
+    margin-bottom: 12px;
+  }
+  .try-chips {
+    justify-content: flex-start;
+    margin-top: 14px;
+  }
+  .try-sub {
+    text-align: left;
+  }
+  .hero .promo-strip {
+    margin: 18px 0 0;
+    max-width: 600px;
+  }
+  .hero .disclaimer {
+    max-width: 600px;
+  }
+
+  .video-section {
+    max-width: 1080px;
+  }
+  .use-cases,
+  .tutorials {
+    max-width: 1180px;
+  }
+  .use-cases-sub {
+    max-width: 760px;
+    font-size: 15px;
+  }
+  .case-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .case-title {
+    font-size: 15px;
+  }
+  .case-prompt,
+  .case-desc {
+    font-size: 14px;
+  }
+  .step p,
+  .providers-sub {
+    font-size: 15px;
+  }
+  .how-it-works,
+  .providers,
+  .enterprise {
+    max-width: 1080px;
+  }
+  .privacy-section,
+  .faq {
+    max-width: 860px;
+  }
+  .use-cases h2,
+  .tutorials h2,
+  .how-it-works h2,
+  .providers h2,
+  .privacy-section h2,
+  .faq h2 {
+    font-size: 24px;
+  }
+}
