@@ -1498,3 +1498,84 @@ ol .guide-figure {
   text-transform: uppercase;
   vertical-align: 0.06em;
 }
+
+/* ── Try it in the browser (try-box.js) ── */
+.try-box {
+  width: 100%;
+  max-width: 560px;
+  margin: -12px 0 36px;
+  text-align: left;
+}
+.try-label {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+  text-align: center;
+}
+.try-row {
+  display: flex;
+  gap: 8px;
+  padding: 6px;
+  background: var(--surface-1);
+  border: 1px solid var(--accent-soft-strong);
+  border-radius: var(--r-pill);
+}
+.try-row:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+.try-row input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 16px;
+  padding: 8px 14px;
+}
+.try-row button {
+  flex: none;
+  background: var(--accent);
+  color: var(--on-accent);
+  border: none;
+  border-radius: var(--r-pill);
+  font: inherit;
+  font-weight: 600;
+  font-size: 15px;
+  padding: 10px 22px;
+  cursor: pointer;
+}
+.try-row button:hover {
+  background: var(--accent-400);
+}
+.try-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 10px;
+}
+.try-chips button {
+  background: transparent;
+  color: var(--text-muted);
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.12));
+  border-radius: var(--r-pill);
+  font: inherit;
+  font-size: 13px;
+  padding: 4px 12px;
+  cursor: pointer;
+}
+.try-chips button:hover {
+  color: var(--text-primary);
+  border-color: var(--accent-soft-strong);
+}
+.try-sub {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  text-align: center;
+  margin-top: 8px;
+}

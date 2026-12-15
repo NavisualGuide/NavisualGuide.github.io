@@ -119,14 +119,30 @@
         Navisual does neither: it understands what you see on the screen, works out what to do,
         and shows you where, one step at a time. The more complex the interface, the more that helps.
       </p>
+      <!-- Try it in the browser: a tested task rotates in the box (try-box.js); the web trial runs it. -->
+      <form class="try-box" id="try-box" action="/try/" data-suggestions="Turn on dark mode|Turn on Night light to ease my eyes|Make the text on my screen bigger|Change my desktop wallpaper|See how much memory this PC has">
+        <label class="try-label" for="try-task">Try it now in your browser, no install:</label>
+        <div class="try-row">
+          <input id="try-task" type="text" maxlength="200" autocomplete="off" value="Turn on dark mode" />
+          <button type="submit">Show me</button>
+        </div>
+        <div class="try-chips">
+          <button type="button" data-task="Turn on dark mode">Turn on dark mode</button>
+          <button type="button" data-task="Turn on Night light to ease my eyes">Turn on Night light to ease my eyes</button>
+          <button type="button" data-task="Make the text on my screen bigger">Make the text on my screen bigger</button>
+          <button type="button" data-task="Change my desktop wallpaper">Change my desktop wallpaper</button>
+          <button type="button" data-task="See how much memory this PC has">See how much memory this PC has</button>
+        </div>
+        <p class="try-sub">Free · 5 steps · Chrome or Edge on a computer · you choose what to share</p>
+      </form>
       <a class="cta" href="https://gwekzberpfuxsoddwwqj.supabase.co/storage/v1/object/public/releases/Navisual-Setup.exe">
         Download for Windows
         <span class="cta-sub">30 free requests · No sign-up · Signed installer</span>
       </a>
       <p class="promo-strip">
-        <span class="promo-strip-tag">Launch offer</span>
-        Create a free account and get <strong>1,000 coins</strong>, enough for about 160
-        requests on Speed, 80 on Regular or 55 on Smart. No card, one per computer, until 12 December 2026.
+        <span class="promo-strip-tag">New Year offer</span>
+        Create a free account and get <strong>500 coins</strong>, enough for about 80
+        requests on Speed, 40 on Regular or 27 on Smart. No card, one per account and per computer, until 31 March 2027.
       </p>
       <p class="hero-links">
         <a href="/docs.html">User manual</a>
@@ -339,5 +355,6 @@
     <span class="sep">·</span>
     <span>2026</span>
   </footer>
+  <script src="/try-box.js" defer></script>
 </body>
 </html>
