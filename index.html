@@ -27,7 +27,9 @@
   <meta property="og:image:alt" content="Navisual: The AI guides, you decide." />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://navisualguide.com/social-preview.png" />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="/style.css?v=20261215" />
+  <link rel="stylesheet" href="/home.css?v=20261215" />
+  <link rel="icon" type="image/svg+xml" href="/images/home/goldfish.svg" />
 
   <!-- Structured data (schema.org / JSON-LD).
        This is what lets a machine read the page as a PRODUCT rather than as prose:
@@ -97,294 +99,412 @@
     }
     </script>
 </head>
-<body>
-  <!-- Language switch, top right. Same order on every page so it never moves. -->
-  <nav class="lang-switch" aria-label="Language / 语言">
-    <svg class="lang-globe" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.6 3.9 5.8 3.9 9.5s-1.3 6.9-3.9 9.5c-2.6-2.6-3.9-5.8-3.9-9.5s1.3-6.9 3.9-9.5z"/></svg>
-    <span class="lang-current" aria-current="page">English</span>
-    <a href="/zh/" hreflang="zh-Hans" lang="zh-CN">中文</a>
-  </nav>
-  <main>
+<body class="home">
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="/"><img src="/images/home/goldfish.svg" alt="" width="28" height="28" /><span>Navisual</span></a>
+      <nav class="topnav" aria-label="On this page">
+        <a href="#demo">Demo</a>
+        <a href="#tutorials">Tutorials</a>
+        <a href="#use-cases">Use cases</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#faq">FAQ</a>
+        <a href="/docs.html">Manual</a>
+      </nav>
+      <div class="topbar-end">
+        <!-- Language switch. Same order on every page so it never moves. -->
+        <nav class="lang-switch" aria-label="Language / 语言">
+          <svg class="lang-globe" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.6 3.9 5.8 3.9 9.5s-1.3 6.9-3.9 9.5c-2.6-2.6-3.9-5.8-3.9-9.5s1.3-6.9 3.9-9.5z"/></svg>
+          <span class="lang-current" aria-current="page">English</span>
+          <a href="/zh/" hreflang="zh-Hans" lang="zh-CN">中文</a>
+        </nav>
+        <a class="btn btn-primary btn-sm" href="https://gwekzberpfuxsoddwwqj.supabase.co/storage/v1/object/public/releases/Navisual-Setup.exe">Download</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
 
     <!-- ── Hero ── -->
-    <div class="hero">
-      <div class="badge">Windows · Public beta · Free to try</div>
-      <h1 class="wordmark">Navisual</h1>
-      <p class="tagline-primary">The AI guides, you decide.</p>
-      <p class="slogan">Your step-by-step guidance for any task, in any app.</p>
-      <p class="desc">
-        Ask a chatbot how to do something, and you're still hunting for the button it means,
-        one among a hundred on the ribbon or three menus deep.
-        Let an AI agent do it for you, and you give up control of your computer.
-        Navisual does neither: it understands what you see on the screen, works out what to do,
-        and shows you where, one step at a time. The more complex the interface, the more that helps.
-      </p>
-      <!-- Try it in the browser: a tested task rotates in the box (try-box.js); the web trial runs it. -->
-      <form class="try-box" id="try-box" action="/try/" data-suggestions="Turn on dark mode|Turn on Night light to ease my eyes|Make the text on my screen bigger|Change my desktop wallpaper|See how much memory this PC has">
-        <label class="try-label" for="try-task">Try it now in your browser, no install:</label>
-        <div class="try-row">
-          <input id="try-task" type="text" maxlength="200" autocomplete="off" value="Turn on dark mode" />
-          <button type="submit">Show me</button>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="pill">Windows · Public beta · Free to try</p>
+          <h1 class="hero-title"><span>The AI guides,</span><span class="grad">you decide.</span></h1>
+          <p class="hero-lead">Your step-by-step guidance for any task, in any app.</p>
+          <p class="hero-desc">
+            Ask a chatbot how to do something, and you're still hunting for the button it means,
+            one among a hundred on the ribbon or three menus deep.
+            Let an AI agent do it for you, and you give up control of your computer.
+            Navisual does neither: it understands what you see on the screen, works out what to do,
+            and shows you where, one step at a time. The more complex the interface, the more that helps.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="https://gwekzberpfuxsoddwwqj.supabase.co/storage/v1/object/public/releases/Navisual-Setup.exe">
+              <span class="win-logo" aria-hidden="true"></span>
+              <span class="btn-stack">Download for Windows<small>30 free requests · No sign-up · Signed installer</small></span>
+            </a>
+            <a class="btn btn-ghost btn-lg" href="#demo"><span class="play-mark" aria-hidden="true"></span>Watch the demo</a>
+          </div>
+          <p class="promo">
+            <span class="promo-tag">New Year offer</span>
+            <span>Create a free account and get <strong>500 coins</strong>, enough for about 80
+            requests on Speed, 40 on Regular or 27 on Smart. No card, one per account and per computer, until 31 March 2027.</span>
+          </p>
+          <p class="hero-meta">
+            <a href="/docs.html">User manual</a>
+            <span class="sep">·</span>
+            <a href="https://github.com/NavisualGuide/navisual" target="_blank" rel="noopener">View on GitHub</a>
+            <span class="sep">·</span>
+            <a href="https://github.com/NavisualGuide/navisual/releases" target="_blank" rel="noopener">Release notes</a>
+          </p>
+          <p class="disclaimer">Navisual uses AI, which can make mistakes. Always verify each suggested action before performing it.</p>
         </div>
-        <div class="try-chips">
-          <button type="button" data-task="Turn on dark mode">Turn on dark mode</button>
-          <button type="button" data-task="Turn on Night light to ease my eyes">Turn on Night light to ease my eyes</button>
-          <button type="button" data-task="Make the text on my screen bigger">Make the text on my screen bigger</button>
-          <button type="button" data-task="Change my desktop wallpaper">Change my desktop wallpaper</button>
-          <button type="button" data-task="See how much memory this PC has">See how much memory this PC has</button>
-        </div>
-        <p class="try-sub">Free · 10 steps · Chrome, Edge or Firefox on a computer · you choose what to share</p>
-        <p class="try-sub">These are simple tasks, to show how it works. For complex software and tasks across several apps, download the app: it points right at the button.</p>
-      </form>
-      <a class="cta" href="https://gwekzberpfuxsoddwwqj.supabase.co/storage/v1/object/public/releases/Navisual-Setup.exe">
-        Download for Windows
-        <span class="cta-sub">30 free requests · No sign-up · Signed installer</span>
-      </a>
-      <p class="promo-strip">
-        <span class="promo-strip-tag">New Year offer</span>
-        Create a free account and get <strong>500 coins</strong>, enough for about 80
-        requests on Speed, 40 on Regular or 27 on Smart. No card, one per account and per computer, until 31 March 2027.
-      </p>
-      <p class="hero-links">
-        <a href="/docs.html">User manual</a>
-        <span class="sep">·</span>
-        <a href="https://github.com/NavisualGuide/navisual" target="_blank" rel="noopener">View on GitHub</a>
-        <span class="sep">·</span>
-        <a href="https://github.com/NavisualGuide/navisual/releases" target="_blank" rel="noopener">Release notes</a>
-      </p>
-      <p class="disclaimer">Navisual uses AI, which can make mistakes. Always verify each suggested action before performing it.</p>
-    </div>
 
-    <!-- ── Demo ── -->
-    <section class="video-section">
-      <iframe class="demo-video"
-        src="https://www.youtube-nocookie.com/embed/_C-3g769eig?rel=0"
-        title="Navisual Demo"
-        loading="lazy"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-        allowfullscreen></iframe>
+        <!-- Try it in the browser: a tested task rotates in the box (try-box.js); the web trial runs it.
+             Drawn as a Navisual panel. try-box.js needs #try-box, its input and the [data-task] chips. -->
+        <form class="try-card" id="try-box" action="/try/" data-suggestions="Turn on dark mode|Turn on Night light to ease my eyes|Make the text on my screen bigger|Change my desktop wallpaper|See how much memory this PC has">
+          <div class="panel-bar" aria-hidden="true">
+            <img src="/images/home/goldfish.svg" alt="" width="20" height="20" />Navisual
+            <span class="panel-chip">Browser trial</span>
+          </div>
+          <div class="try-body">
+            <label class="try-label" for="try-task">Try it now in your browser, no install:</label>
+            <div class="try-row">
+              <input id="try-task" type="text" maxlength="200" autocomplete="off" value="Turn on dark mode" />
+              <button type="submit">Show me</button>
+            </div>
+            <div class="try-chips">
+              <button type="button" data-task="Turn on dark mode">Turn on dark mode</button>
+              <button type="button" data-task="Turn on Night light to ease my eyes">Turn on Night light to ease my eyes</button>
+              <button type="button" data-task="Make the text on my screen bigger">Make the text on my screen bigger</button>
+              <button type="button" data-task="Change my desktop wallpaper">Change my desktop wallpaper</button>
+              <button type="button" data-task="See how much memory this PC has">See how much memory this PC has</button>
+            </div>
+            <div class="try-foot">
+              <ul class="try-facts">
+                <li>Free</li>
+                <li>10 steps</li>
+                <li>Chrome, Edge or Firefox on a computer</li>
+                <li>You choose what to share</li>
+              </ul>
+              <p class="try-note">These are simple tasks, to show how it works. For complex software and tasks across several apps, download the app: it points right at the button.</p>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ── Demo + how it works ── -->
+    <section class="section" id="demo">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Demo</p>
+          <h2>How it works</h2>
+        </div>
+        <div class="video-frame">
+          <iframe
+            src="https://www.youtube-nocookie.com/embed/_C-3g769eig?rel=0"
+            title="Navisual Demo"
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen></iframe>
+        </div>
+        <ol class="steps">
+          <li class="step">
+            <span class="step-num">1</span>
+            <p>Type what you want to do, say it out loud with push-to-talk, or hand it a tutorial.</p>
+          </li>
+          <li class="step">
+            <span class="step-num">2</span>
+            <p>Navisual takes a quick look at your active window, plans the next steps, and points at the exact button to click.</p>
+          </li>
+          <li class="step">
+            <span class="step-num">3</span>
+            <p>Follow the pointer and text/audio narration. Press <kbd>Ctrl+`</kbd> when done to advance to the next step.</p>
+          </li>
+        </ol>
+      </div>
     </section>
 
     <!-- ── Tutorials (app v0.8.0-0.8.1): follow a tutorial you already have. Prices are the
-         relay's (12/18/24 coins a part by size, 6 a minute of video); keep them in step. ── -->
-    <section class="tutorials" id="tutorials">
-      <h2>Already have a tutorial? It walks you through it <span class="new-tag">New</span></h2>
-      <p class="use-cases-sub">A how-to page, a document you were sent, a video that shows the clicks: hand it to Navisual. It turns it into steps, then guides you through them on your own screen, and where the tutorial and your screen disagree, your screen wins.</p>
-      <div class="case-grid tut-grid">
-        <div class="case">
-          <span class="case-icon">🔗</span>
-          <h3 class="case-title">Web pages</h3>
-          <p class="case-desc">Paste the address, or just open it in Chrome or Edge: when a page reads like a guide, Navisual offers to follow it. Long pages are read in parts.</p>
+         relay's (12/18/24 coins a part by size, 6 a minute of video); keep them in step.
+         The picture beside it is the real guide and four of its real steps. ── -->
+    <section class="section band" id="tutorials">
+      <div class="wrap tut-grid">
+        <div class="tut-copy">
+          <span class="new-tag">New</span>
+          <h2>Already have a tutorial?<br />It walks you through it</h2>
+          <p class="section-sub">A how-to page, a document you were sent, a video that shows the clicks: hand it to Navisual. It turns it into steps, then guides you through them on your own screen, and where the tutorial and your screen disagree, your screen wins.</p>
+          <ul class="tut-list">
+            <li>
+              <span class="ico" aria-hidden="true">🔗</span>
+              <div>
+                <h3>Web pages</h3>
+                <p>Paste the address, or just open it in Chrome or Edge: when a page reads like a guide, Navisual offers to follow it. Long pages are read in parts.</p>
+              </div>
+            </li>
+            <li>
+              <span class="ico" aria-hidden="true">📄</span>
+              <div>
+                <h3>Documents</h3>
+                <p>PDF, Word, PowerPoint, Markdown or text: drop the file on Navisual, or attach it with 📎.</p>
+              </div>
+            </li>
+            <li>
+              <span class="ico" aria-hidden="true">🎬</span>
+              <div>
+                <h3>Videos</h3>
+                <p>A video file or a YouTube link: Navisual watches it and writes out the steps, 15 minutes at a time, and keeps watching when you ask.</p>
+              </div>
+            </li>
+            <li>
+              <span class="ico" aria-hidden="true">🧭</span>
+              <div>
+                <h3>Your screen comes first</h3>
+                <p>Written for another system or an older version? Navisual tells you, and guides you by what is actually on your screen.</p>
+              </div>
+            </li>
+          </ul>
+          <p class="tut-note">On the managed service, reading a tutorial costs 12–24 coins by length and a video 6 coins a minute, and you are asked first; <a href="/guides/">the guides on this site</a> are read free. With your own API key, your provider bills you.</p>
         </div>
-        <div class="case">
-          <span class="case-icon">📄</span>
-          <h3 class="case-title">Documents</h3>
-          <p class="case-desc">PDF, Word, PowerPoint, Markdown or text: drop the file on Navisual, or attach it with 📎.</p>
-        </div>
-        <div class="case">
-          <span class="case-icon">🎬</span>
-          <h3 class="case-title">Videos</h3>
-          <p class="case-desc">A video file or a YouTube link: Navisual watches it and writes out the steps, 15 minutes at a time, and keeps watching when you ask.</p>
-        </div>
-        <div class="case">
-          <span class="case-icon">🧭</span>
-          <h3 class="case-title">Your screen comes first</h3>
-          <p class="case-desc">Written for another system or an older version? Navisual tells you, and guides you by what is actually on your screen.</p>
+
+        <div class="tut-visual" aria-hidden="true">
+          <div class="doc-card">
+            <div class="doc-bar"><span>🔒</span><span class="doc-url">navisualguide.com/guides/windows-11-easier-on-the-eyes/</span></div>
+            <div class="doc-body">
+              <div class="doc-kicker">Guide</div>
+              <div class="doc-title">Windows 11 easier on the eyes: night light, text, dark mode</div>
+              <div class="doc-lines"><span></span><span></span><span></span></div>
+              <img class="doc-shot" src="/images/guides/windows-11-easier-on-the-eyes/en/01-night-light-schedule-sunset-to-sunrise.jpg" alt="" loading="lazy" />
+            </div>
+          </div>
+          <div class="plan-card">
+            <div class="panel-bar">
+              <img src="/images/home/goldfish.svg" alt="" width="18" height="18" />Navisual
+              <span class="panel-chip">Settings</span>
+            </div>
+            <div class="plan-goal">
+              <small>Working on</small>
+              <strong>Windows 11 easier on the eyes</strong>
+              <div class="plan-bar"><i></i></div>
+            </div>
+            <ol class="plan-steps">
+              <li class="done">Open the Night light page</li>
+              <li class="now">Turn on Schedule night light</li>
+              <li>Drag the Text size slider right</li>
+              <li>Set Choose your mode to Dark</li>
+            </ol>
+          </div>
         </div>
       </div>
-      <p class="tut-note">On the managed service, reading a tutorial costs 12–24 coins by length and a video 6 coins a minute, and you are asked first; <a href="/guides/">the guides on this site</a> are read free. With your own API key, your provider bills you.</p>
     </section>
 
     <!-- ── Use cases ── -->
-    <section class="use-cases">
-      <h2>Made for complex interfaces</h2>
-      <p class="use-cases-sub">On a simple screen, a chatbot's answer is often enough. Navisual is for the
-        screens where it isn't: dense toolbars, deep menus, settings buried several levels down,
-        and tasks that cross several apps.</p>
-      <div class="case-grid">
-        <div class="case">
-          <span class="case-icon">📋</span>
-          <h3 class="case-title">Follow instructions you already have</h3>
-          <p class="case-prompt">"Here are the setup steps from the project README. Walk me through them."</p>
-          <p class="case-desc">Paste a support article, a runbook, or a chatbot's long answer. Navisual turns the wall of text into one step at a time and, across all the different apps involved (browser, editor, terminal and more), points at exactly what to do next, putting each command on your clipboard so you paste instead of retype.</p>
+    <section class="section" id="use-cases">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Use cases</p>
+          <h2>Made for complex interfaces</h2>
+          <p class="section-sub">On a simple screen, a chatbot's answer is often enough. Navisual is for the
+            screens where it isn't: dense toolbars, deep menus, settings buried several levels down,
+            and tasks that cross several apps.</p>
         </div>
-        <div class="case">
-          <span class="case-icon">📄</span>
-          <h3 class="case-title">Office &amp; productivity</h3>
-          <p class="case-prompt">"Add a pivot table to this spreadsheet."</p>
-          <p class="case-desc">Walks you through Insert → PivotTable, field setup, and formatting step by step, on a ribbon with hundreds of commands. Excel, Word and PowerPoint get extra-precise pointing.</p>
+        <div class="cards">
+          <article class="card">
+            <div class="card-top"><span class="ico" aria-hidden="true">📋</span><h3>Follow instructions you already have</h3></div>
+            <p class="prompt">"Here are the setup steps from the project README. Walk me through them."</p>
+            <p class="card-desc">Paste a support article, a runbook, or a chatbot's long answer. Navisual turns the wall of text into one step at a time and, across all the different apps involved (browser, editor, terminal and more), points at exactly what to do next, putting each command on your clipboard so you paste instead of retype.</p>
+          </article>
+          <article class="card">
+            <div class="card-top"><span class="ico" aria-hidden="true">📊</span><h3>Office &amp; productivity</h3></div>
+            <p class="prompt">"Add a pivot table to this spreadsheet."</p>
+            <p class="card-desc">Walks you through Insert → PivotTable, field setup, and formatting step by step, on a ribbon with hundreds of commands. Excel, Word and PowerPoint get extra-precise pointing.</p>
+          </article>
+          <article class="card">
+            <div class="card-top"><span class="ico" aria-hidden="true">🎨</span><h3>Learning new software</h3></div>
+            <p class="prompt">"How do I add a bevel to this cube in Blender?"</p>
+            <p class="card-desc">Points at the right tool among hundreds of panels and icons, and narrates the shortcut: learn by doing, not by reading a manual. Optional add-ons for some apps (Blender today, more coming) make the pointing exact.</p>
+          </article>
+          <article class="card">
+            <div class="card-top"><span class="ico" aria-hidden="true">🙌</span><h3>Everyday computer help</h3></div>
+            <p class="prompt">"Help me set up my email account."</p>
+            <p class="card-desc">Guides through account wizards, settings buried several pages deep, and unfamiliar dialogs, and answers in your own language, whatever language the app is in.</p>
+          </article>
         </div>
-        <div class="case">
-          <span class="case-icon">🎨</span>
-          <h3 class="case-title">Learning new software</h3>
-          <p class="case-prompt">"How do I add a bevel to this cube in Blender?"</p>
-          <p class="case-desc">Points at the right tool among hundreds of panels and icons, and narrates the shortcut: learn by doing, not by reading a manual. Optional add-ons for some apps (Blender today, more coming) make the pointing exact.</p>
-        </div>
-        <div class="case">
-          <span class="case-icon">🙌</span>
-          <h3 class="case-title">Everyday computer help</h3>
-          <p class="case-prompt">"Help me set up my email account."</p>
-          <p class="case-desc">Guides through account wizards, settings buried several pages deep, and unfamiliar dialogs, and answers in your own language, whatever language the app is in.</p>
-        </div>
-      </div>
-      <p class="providers-sub" style="text-align: center; margin-top: 20px; margin-bottom: 0;">
-        Navisual is designed to work with any Windows application, and some are tested far more
-        than others. The deepest coverage today is <strong>Microsoft Word, Excel, PowerPoint,
-        Outlook</strong> and <strong>OneNote</strong>; <strong>Chrome</strong> and
-        <strong>Edge</strong>; <strong>File Explorer</strong> and <strong>Windows Settings</strong>;
-        <strong>Blender</strong>, <strong>Krita</strong>, <strong>VS Code</strong>,
-        <strong>VLC</strong>, <strong>Photoshop</strong>, <strong>SolidWorks</strong>, and <strong>LibreOffice</strong>. More optimization is on the way.
-      </p>
-    </section>
-
-    <!-- ── How it works ── -->
-    <section class="how-it-works">
-      <h2>How it works</h2>
-      <div class="steps-grid">
-        <div class="step">
-          <span class="step-num">1</span>
-          <p>Type what you want to do, say it out loud with push-to-talk, or hand it a tutorial.</p>
-        </div>
-        <div class="step">
-          <span class="step-num">2</span>
-          <p>Navisual takes a quick look at your active window, plans the next steps, and points at the exact button to click.</p>
-        </div>
-        <div class="step">
-          <span class="step-num">3</span>
-          <p>Follow the pointer and text/audio narration. Press <kbd>Ctrl+`</kbd> when done to advance to the next step.</p>
+        <div class="apps">
+          <p class="apps-label">Navisual is designed to work with any Windows application, and some are tested far more than others. The deepest coverage today:</p>
+          <ul class="app-chips">
+            <li>Microsoft Word</li>
+            <li>Excel</li>
+            <li>PowerPoint</li>
+            <li>Outlook</li>
+            <li>OneNote</li>
+            <li>Chrome</li>
+            <li>Edge</li>
+            <li>File Explorer</li>
+            <li>Windows Settings</li>
+            <li>Blender</li>
+            <li>Krita</li>
+            <li>VS Code</li>
+            <li>VLC</li>
+            <li>Photoshop</li>
+            <li>SolidWorks</li>
+            <li>LibreOffice</li>
+          </ul>
+          <p class="apps-more">More optimization is on the way.</p>
         </div>
       </div>
     </section>
 
-    <!-- ── Providers ── -->
-    <section class="providers">
-      <h2>Works with your preferred AI</h2>
-      <p class="providers-sub">30 free requests included. Bring your own key for unlimited use, or run fully offline with Ollama.</p>
-      <div class="provider-grid">
-        <div class="provider-chip managed">Managed <span class="chip-note">free &amp; paid</span></div>
-        <div class="provider-chip">Gemini</div>
-        <div class="provider-chip">Claude</div>
-        <div class="provider-chip">OpenAI</div>
-        <div class="provider-chip">DeepSeek</div>
-        <div class="provider-chip">Qwen</div>
-        <div class="provider-chip">Ollama <span class="chip-note">local</span></div>
+    <!-- ── AI models and privacy, side by side; then Enterprise & Team ──
+         Enterprise sits right under the models card deliberately: that card closes on
+         running the AI locally and offline, and this one opens on deploying it locally at
+         company scale. A quiet grey button, never a second orange one: Download is the
+         one primary action on the page. -->
+    <section class="section" id="privacy">
+      <div class="wrap">
+        <div class="duo">
+          <div class="panel">
+            <span class="ico" aria-hidden="true">🧠</span>
+            <h2>Works with your preferred AI</h2>
+            <p>30 free requests included. Bring your own key for unlimited use, or run fully offline with Ollama.</p>
+            <div class="provider-grid">
+              <div class="provider-chip managed">Managed <span class="chip-note">free &amp; paid</span></div>
+              <div class="provider-chip">Gemini</div>
+              <div class="provider-chip">Claude</div>
+              <div class="provider-chip">OpenAI</div>
+              <div class="provider-chip">DeepSeek</div>
+              <div class="provider-chip">Qwen</div>
+              <div class="provider-chip">Ollama <span class="chip-note">local</span></div>
+            </div>
+          </div>
+          <div class="panel">
+            <span class="ico" aria-hidden="true">🔒</span>
+            <h2>Privacy</h2>
+            <p>
+              Navisual sends only your <strong>active window, or a single screen</strong> if you
+              pick one, and only to the AI provider you choose. Screenshots stay on your computer and
+              <strong>aren't stored on Navisual's servers</strong>.
+            </p>
+            <p>
+              The free tier is free because its AI provider may retain and train on your requests;
+              paid tiers, your own API key, and offline <a href="https://ollama.com" target="_blank" rel="noopener">Ollama</a>
+              don't. Full details in our <a href="/privacy.html">Privacy Policy</a>.
+            </p>
+          </div>
+        </div>
+        <div class="enterprise" id="enterprise">
+          <div>
+            <h2>Enterprise &amp; Team</h2>
+            <p>Need centralized billing, local AI model deployment, or custom integrations?</p>
+          </div>
+          <div class="enterprise-actions">
+            <a class="btn btn-ghost btn-md" href="mailto:sales@navisualguide.com?subject=Enterprise%20%26%20Team%20enquiry">Contact sales</a>
+            <a class="enterprise-mail" href="mailto:sales@navisualguide.com?subject=Enterprise%20%26%20Team%20enquiry">sales@navisualguide.com</a>
+          </div>
+        </div>
       </div>
-    </section>
-
-    <!-- ── Enterprise & Team ──
-         Placed straight after Providers deliberately: that section closes on
-         running the AI locally and offline, and this one opens on deploying it
-         locally at company scale -- the same thought, one audience larger.
-         Styled as a quiet card rather than a second orange button, so it cannot
-         compete with Download for the individual visitor who is the page's main
-         audience. -->
-    <section class="enterprise" id="enterprise">
-      <div class="enterprise-card">
-        <h2>Enterprise &amp; Team</h2>
-        <p>
-          Need centralized billing, local AI model deployment, or custom integrations?
-        </p>
-        <a class="btn-secondary" href="mailto:sales@navisualguide.com?subject=Enterprise%20%26%20Team%20enquiry">
-          Contact sales
-        </a>
-        <p class="enterprise-mail">
-          <a href="mailto:sales@navisualguide.com?subject=Enterprise%20%26%20Team%20enquiry">sales@navisualguide.com</a>
-        </p>
-      </div>
-    </section>
-
-    <!-- ── Privacy ── -->
-    <section class="privacy-section">
-      <h2>Privacy</h2>
-      <p>
-        Navisual sends only your <strong>active window, or a single screen</strong> if you
-        pick one, and only to the AI provider you choose. Screenshots stay on your computer and
-        <strong>aren't stored on Navisual's servers</strong>.
-      </p>
-      <p>
-        The free tier is free because its AI provider may retain and train on your requests;
-        paid tiers, your own API key, and offline <a href="https://ollama.com" target="_blank" rel="noopener">Ollama</a>
-        don't. Full details in our <a href="/privacy.html">Privacy Policy</a>.
-      </p>
     </section>
 
     <!-- ── FAQ ── -->
-    <section class="faq">
-      <h2>Frequently asked</h2>
-      <details>
-        <summary>What does Navisual do, and who is it for?</summary>
-        <p>It understands your question and your active window and gives you real-time, step-by-step guidance for whatever task you describe, pointing at the exact button or menu to click next, with audio narration. It helps most where the interface is complex: software with hundreds of tools, settings buried several levels down, or a task that crosses several apps. It's for anyone stuck on a task in an unfamiliar app: learning new software, walking a family member through a setup wizard, or just not remembering where a setting lives. Think of it as someone experienced sitting next to you and pointing, except you're always the one clicking.</p>
-      </details>
-      <details>
-        <summary>Does the AI control my mouse?</summary>
-        <p>No. Navisual only points at where to click and narrates the next step. Every click, keystroke, and confirmation is yours.</p>
-      </details>
-      <details>
-        <summary>Does it work in the browser, and with the command line?</summary>
-        <p>Both. Web pages are among the surfaces Navisual reads most reliably: web apps, forms, admin panels and settings pages all work, and Chrome and Edge get a dedicated fast path. For the terminal, Navisual never runs anything: when a step involves a command, it puts the exact text on your clipboard so you can read it, then paste and press Enter yourself. Same for URLs, filenames, and anything else you'd otherwise retype. A task that spans a browser download, a text editor and a terminal is fine. Navisual follows whichever window you're working in.</p>
-      </details>
-      <details>
-        <summary>What data leaves my machine?</summary>
-        <p>A screenshot of your <strong>active window</strong> (or of a single screen, if you pick one) plus your conversation text, sent to whichever AI provider you choose. Element matching runs locally. Navisual also logs the task you type and how each step went (never a screenshot), unless the AI runs on your own machine. Note: the <strong>free</strong> tier's AI models may retain and train on those requests (screenshot included); paid tiers don't under their providers' current policies, and Ollama keeps everything local. See the <a href="/privacy.html">Privacy Policy</a>.</p>
-      </details>
-      <details>
-        <summary>Can it run fully offline?</summary>
-        <p>Yes. Choose <a href="https://ollama.com" target="_blank" rel="noopener">Ollama</a> as your provider and pull a vision model (e.g. <code>llama3.2-vision</code>). Nothing leaves your machine, and Navisual logs nothing, unless you turn on voice input, which uses Microsoft's online speech service.</p>
-      </details>
-      <details>
-        <summary>Which Windows versions are supported?</summary>
-        <p>Windows 10 (1809 or later) and Windows 11. WebView2 is required: it ships with Windows 11 and installs automatically on Windows 10.</p>
-      </details>
-      <details>
-        <summary>Is it open source?</summary>
-        <p>Source-available under <a href="https://fsl.software/" target="_blank" rel="noopener">FSL-1.1-ALv2</a>. Each version converts to Apache 2.0 two years after release.</p>
-      </details>
-      <details>
-        <summary>Windows says “Windows protected your PC”. Is it safe?</summary>
-        <p>Yes. That’s Microsoft SmartScreen, which warns on any newly-released app until it has been downloaded enough to build reputation: it’s about download volume, not safety, and it appears even for properly code-signed apps. Navisual’s installer is code-signed (Azure Trusted Signing) and fully <a href="https://github.com/NavisualGuide/navisual" target="_blank" rel="noopener">source-available</a> (FSL). To continue, click <strong>More info</strong>, then <strong>Run anyway</strong>. The warning disappears as more people install.</p>
-      </details>
-      <details>
-        <summary>What happens after the free 30 requests?</summary>
-        <p><strong>Until 31 March 2027, creating a free account gets you 500 coins</strong>: about 80 requests on Speed, 40 on Regular or 27 on Smart, no card needed, one per account and per computer. After that, or besides: top up the managed tier with pay-as-you-go coins (from $5), bring your own API key (Anthropic, Gemini, OpenAI, DeepSeek, Qwen), or run locally with Ollama for unlimited free use.</p>
-      </details>
-      <details>
-        <summary>Do I have to create an account?</summary>
-        <p>No. The 30 free requests need no account, and bringing your own API key or running Ollama needs none either. An account exists so coins and purchases survive a reinstall, and while the New Year offer runs, making one is also how you get the 500 free coins.</p>
-      </details>
-      <details>
-        <summary>macOS or Linux?</summary>
-        <p>Windows only for now. macOS and Linux ports are planned after the 1.0 public launch.</p>
-      </details>
-      <details>
-        <summary>支持中文 / DeepSeek / Qwen 吗？</summary>
-        <p>支持。在设置中选择 DeepSeek 或 Qwen，填入 API Key 即可。DeepSeek 选 deepseek-flash（设置里标着“能看屏幕”）时会上传截图，选 deepseek-v4-pro 时只传文字、不上传截图；Qwen 支持截图理解。</p>
-      </details>
+    <section class="section" id="faq">
+      <div class="wrap faq-grid">
+        <div class="faq-head">
+          <h2>Frequently asked</h2>
+          <p>More in the <a href="/docs.html">user manual</a>.</p>
+        </div>
+        <div class="faq-list">
+          <details>
+            <summary>What does Navisual do, and who is it for?</summary>
+            <p>It understands your question and your active window and gives you real-time, step-by-step guidance for whatever task you describe, pointing at the exact button or menu to click next, with audio narration. It helps most where the interface is complex: software with hundreds of tools, settings buried several levels down, or a task that crosses several apps. It's for anyone stuck on a task in an unfamiliar app: learning new software, walking a family member through a setup wizard, or just not remembering where a setting lives. Think of it as someone experienced sitting next to you and pointing, except you're always the one clicking.</p>
+          </details>
+          <details>
+            <summary>Does the AI control my mouse?</summary>
+            <p>No. Navisual only points at where to click and narrates the next step. Every click, keystroke, and confirmation is yours.</p>
+          </details>
+          <details>
+            <summary>Does it work in the browser, and with the command line?</summary>
+            <p>Both. Web pages are among the surfaces Navisual reads most reliably: web apps, forms, admin panels and settings pages all work, and Chrome and Edge get a dedicated fast path. For the terminal, Navisual never runs anything: when a step involves a command, it puts the exact text on your clipboard so you can read it, then paste and press Enter yourself. Same for URLs, filenames, and anything else you'd otherwise retype. A task that spans a browser download, a text editor and a terminal is fine. Navisual follows whichever window you're working in.</p>
+          </details>
+          <details>
+            <summary>What data leaves my machine?</summary>
+            <p>A screenshot of your <strong>active window</strong> (or of a single screen, if you pick one) plus your conversation text, sent to whichever AI provider you choose. Element matching runs locally. Navisual also logs the task you type and how each step went (never a screenshot), unless the AI runs on your own machine. Note: the <strong>free</strong> tier's AI models may retain and train on those requests (screenshot included); paid tiers don't under their providers' current policies, and Ollama keeps everything local. See the <a href="/privacy.html">Privacy Policy</a>.</p>
+          </details>
+          <details>
+            <summary>Can it run fully offline?</summary>
+            <p>Yes. Choose <a href="https://ollama.com" target="_blank" rel="noopener">Ollama</a> as your provider and pull a vision model (e.g. <code>llama3.2-vision</code>). Nothing leaves your machine, and Navisual logs nothing, unless you turn on voice input, which uses Microsoft's online speech service.</p>
+          </details>
+          <details>
+            <summary>Which Windows versions are supported?</summary>
+            <p>Windows 10 (1809 or later) and Windows 11. WebView2 is required: it ships with Windows 11 and installs automatically on Windows 10.</p>
+          </details>
+          <details>
+            <summary>Is it open source?</summary>
+            <p>Source-available under <a href="https://fsl.software/" target="_blank" rel="noopener">FSL-1.1-ALv2</a>. Each version converts to Apache 2.0 two years after release.</p>
+          </details>
+          <details>
+            <summary>Windows says “Windows protected your PC”. Is it safe?</summary>
+            <p>Yes. That’s Microsoft SmartScreen, which warns on any newly-released app until it has been downloaded enough to build reputation: it’s about download volume, not safety, and it appears even for properly code-signed apps. Navisual’s installer is code-signed (Azure Trusted Signing) and fully <a href="https://github.com/NavisualGuide/navisual" target="_blank" rel="noopener">source-available</a> (FSL). To continue, click <strong>More info</strong>, then <strong>Run anyway</strong>. The warning disappears as more people install.</p>
+          </details>
+          <details>
+            <summary>What happens after the free 30 requests?</summary>
+            <p><strong>Until 31 March 2027, creating a free account gets you 500 coins</strong>: about 80 requests on Speed, 40 on Regular or 27 on Smart, no card needed, one per account and per computer. After that, or besides: top up the managed tier with pay-as-you-go coins (from $5), bring your own API key (Anthropic, Gemini, OpenAI, DeepSeek, Qwen), or run locally with Ollama for unlimited free use.</p>
+          </details>
+          <details>
+            <summary>Do I have to create an account?</summary>
+            <p>No. The 30 free requests need no account, and bringing your own API key or running Ollama needs none either. An account exists so coins and purchases survive a reinstall, and while the New Year offer runs, making one is also how you get the 500 free coins.</p>
+          </details>
+          <details>
+            <summary>macOS or Linux?</summary>
+            <p>Windows only for now. macOS and Linux ports are planned after the 1.0 public launch.</p>
+          </details>
+          <details>
+            <summary>支持中文 / DeepSeek / Qwen 吗？</summary>
+            <p>支持。在设置中选择 DeepSeek 或 Qwen，填入 API Key 即可。DeepSeek 选 deepseek-flash（设置里标着“能看屏幕”）时会上传截图，选 deepseek-v4-pro 时只传文字、不上传截图；Qwen 支持截图理解。</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Closing call to action ── -->
+    <section class="final-cta">
+      <div class="wrap">
+        <img src="/images/home/goldfish.svg" alt="" width="64" height="64" />
+        <h2>The AI guides, you decide.</h2>
+        <p>Your step-by-step guidance for any task, in any app.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-lg" href="https://gwekzberpfuxsoddwwqj.supabase.co/storage/v1/object/public/releases/Navisual-Setup.exe">
+            <span class="win-logo" aria-hidden="true"></span>
+            <span class="btn-stack">Download for Windows<small>30 free requests · No sign-up · Signed installer</small></span>
+          </a>
+          <a class="btn btn-ghost btn-lg" href="#try-box">Try it in your browser first</a>
+        </div>
+      </div>
     </section>
 
   </main>
 
-  <footer>
-    <span>navisualguide.com</span>
-    <span class="sep">·</span>
-    <a href="/guides/">Blog</a>
-    <span class="sep">·</span>
-    <a href="/docs.html">Manual</a>
-    <span class="sep">·</span>
-    <a href="/#enterprise">Enterprise</a>
-    <span class="sep">·</span>
-    <a href="/privacy.html">Privacy</a>
-    <span class="sep">·</span>
-    <a href="/terms.html">Terms</a>
-    <span class="sep">·</span>
-    <a href="https://github.com/NavisualGuide/navisual" target="_blank" rel="noopener">GitHub</a>
-    <span class="sep">·</span>
-    <a href="https://github.com/NavisualGuide/navisual/releases" target="_blank" rel="noopener">Releases</a>
-    <span class="sep">·</span>
-    <a href="/zh/" hreflang="zh-Hans" lang="zh-CN">中文</a>
-    <span class="sep">·</span>
-    <span>FSL-1.1-ALv2</span>
-    <span class="sep">·</span>
-    <span>2026</span>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="/"><img src="/images/home/goldfish.svg" alt="" width="24" height="24" /><span>Navisual</span></a>
+        <p>The AI guides, you decide.</p>
+      </div>
+      <nav class="footer-links" aria-label="Site links">
+        <a href="/guides/">Blog</a>
+        <a href="/docs.html">Manual</a>
+        <a href="/#enterprise">Enterprise</a>
+        <a href="/privacy.html">Privacy</a>
+        <a href="/terms.html">Terms</a>
+        <a href="https://github.com/NavisualGuide/navisual" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/NavisualGuide/navisual/releases" target="_blank" rel="noopener">Releases</a>
+        <a href="/zh/" hreflang="zh-Hans" lang="zh-CN">中文</a>
+      </nav>
+      <p class="footer-legal">navisualguide.com · FSL-1.1-ALv2 · 2026</p>
+    </div>
   </footer>
   <script src="/try-box.js" defer></script>
 </body>
