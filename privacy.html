@@ -302,13 +302,16 @@
           it is not used for training; from mainland China, to the providers named above. It is not
           kept on our servers. With the picture and your words goes your computer’s system and its
           version as your browser reports it (for example “Windows 11” or “macOS 15.1”), so the steps
-          fit your system; nothing else about your computer.</li>
+          fit your system. Within one task, each step also carries the steps before it: what you typed,
+          the AI’s earlier steps, and short notes it took from earlier pictures (for example a
+          processor’s name), so it does not have to ask again. These are kept only in the trial page and
+          are gone when you start a new task or close it. Nothing else about your computer is sent.</li>
         <li><strong>What we keep.</strong> An anonymous user id, which your browser keeps in its
           local storage; how many of the trial’s steps that id has used, and when it passed the robot
           check; a count of trial steps per network per day, kept under a one-way hash of the IP
           address that is salted and changes every day, and deleted after two days; relay records as
           in §4, with no device hash, each saying which kind of step it was (a new task, Next, Wrong or
-          an answer to a question), and one more each time you click a download link on the trial page; and one step-outcome row for each task you type, holding the
+          something you typed during a task, which is not logged), and one more each time you click a download link on the trial page; and one step-outcome row for each task you type, holding the
           task (trimmed to 500 characters), the model that answered, the on-screen target of the
           first step and a session id. <strong>The trial has no setting to stop the typed task being
           logged</strong>, so don’t type anything into it you would not want us to hold. No
